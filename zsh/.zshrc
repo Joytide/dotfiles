@@ -16,8 +16,6 @@ if [ -z "$TMUX" ]; then
   tmux new-session -A -s "$session_name"
 fi
 
-
-
 # Path to your oh-my-zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
 
@@ -65,14 +63,19 @@ alias ls='ls -A --color=auto'
 alias l='ls -CF'
 alias cryptohack="docker run -p 127.0.0.1:8888:8888 -it hyperreality/cryptohack"
 alias x='xdg-open'
-alias htb='sudo openvpn /home/joytide/htb/lab_Joytide.ovpn'
 alias clipboard='xclip -selection clipboard'
 alias lock="~/.config/i3/blur"
 alias wpscan="docker run -it --rm wpscanteam/wpscan"
-alias rustscan='docker run -it --rm --name rustscan rustscan/rustscan:2.1.1'
 alias testssl='docker run --rm -ti  drwetter/testssl.sh'
-alias neo4j="docker run --name neo4j -p7474:7474 -p7687:7687 -d -v $HOME/neo4j/data:/data -v $HOME/neo4j/logs:/logs -v $HOME/neo4j/import:/var/lib/neo4j/import -v $HOME/neo4j/plugins:/plugins --env NEO4J_AUTH=neo4j/neo4j neo4j:latest"
+alias joomscan='perl /home/clovis/opt/joomscan/joomscan.pl'
 alias venvs="ls -alh ~/venvs"
+alias newlinetocomma="sed ':a;N;\$!ba;s/\n/, /g'"
+alias removelastchar="sed 's/.$//'"
+alias code="codium"
+alias typora="firejail --no3d --nosound --nodbus --seccomp --net=none --whitelist=/home/clovis/recon_pentest_cheatsheets --whitelist=/home/clovis/.config/Typora '/usr/bin/typora-unjailed' --no-sandbox /home/clovis/"
+alias random="head -c 16 /dev/urandom | od -An -tx1 | tr -d ' '"
+alias categorize-rustscan='~/.local/bin/categorize-rustscan.sh'
+alias categorize-nmap='~/.local/bin/categorize-nmap.sh'
 
 function volatility() {
   docker run -it --rm -v $(pwd):/data:ro -v $(pwd)/profiles:/plugins blacktop/volatility --plugins=/plugins $@
@@ -90,7 +93,6 @@ function activate() {
 if [ -f "$HOME/.cargo/env" ]; then
   . "$HOME/.cargo/env"
 fi
-
 # Ruby
 if [ -d "$HOME/.rbenv" ]; then
   export PATH="$HOME/.rbenv/bin:$PATH"
@@ -99,6 +101,18 @@ if [ -d "$HOME/.rbenv" ]; then
   export RUBY_CONFIGURE_OPTS="--with-openssl-dir=/opt/openssl-1.1.1o/"
 fi
 
+# Go
+if [ -d "$HOME/go" ]; then
+  export PATH="$HOME/go/bin:$PATH"
+fi
+
+# More paths
+export PATH="$HOME/.local/bin:$PATH"
+export PATH="$PATH:/usr/sbin"
+
+#setopt noincappendhistory
+#setopt nosharehistory
+
 # Node
 if [ -d "$HOME/.nvm" ]; then
   export NVM_DIR="$HOME/.nvm"
@@ -106,18 +120,9 @@ if [ -d "$HOME/.nvm" ]; then
   [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 fi
 
-# Go
-if [ -d "$HOME/go" ]; then
-  export PATH="$HOME/go/bin:$PATH"
-fi
-
-# More paths (pipx)
-export PATH="$HOME/.local/bin:$PATH"
-export PATH="$PATH:/usr/sbin"
-
-#setopt noincappendhistory
-#setopt nosharehistory
-
-
-
 eval "$(zoxide init zsh --cmd cd)"
+
+HISTSIZE=1000000
+SAVEHIST=1000000
+HISTFILE=~/.zsh_history
+AWS_PAGER=""

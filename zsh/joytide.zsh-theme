@@ -33,15 +33,20 @@ local git_branch='$(git_prompt_info)'
 
 # Virtualenv
 local venv_info='$(virtenv_prompt)'
-GNZH_THEME_VIRTUALENV_PROMPT_PREFIX=""
-GNZH_THEME_VIRTUALENV_PROMPT_SUFFIX=""
 virtenv_prompt() {
-	[[ -n "${VIRTUAL_ENV:-}" ]] || return ""
-	echo "\033[1;35m~${VIRTUAL_ENV:t}~%{$reset_color%}%"
+        [[ -n "${VIRTUAL_ENV:-}" ]] || return ""
+        echo "\033[1;35m~${VIRTUAL_ENV:t}~%{$reset_color%}%"
+}
+
+# Proxychains
+local proxychains_info='$(proxychains_prompt)'
+proxychains_prompt() {
+    [[ -n "${PROXYCHAINS_CONF_FILE:-}" ]] || return ""
+    echo "\033[1;33m[proxychains]%{$reset_color%}%"
 }
 
 
-PROMPT="╭─${user_host} ${current_dir} ${git_branch}${venv_info}\$(ruby_prompt_info)  
+PROMPT="╭─${user_host} ${current_dir} ${git_branch}${proxychains_info}${venv_info}\$(ruby_prompt_info)
 ╰─$PR_PROMPT "
 RPROMPT="${return_code}"
 
